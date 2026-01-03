@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hướng dẫn nấu ăn AI</title>
+    <style>
+        body {
+            background: #f8faf5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 32px;
+            margin-bottom: 24px;
+        }
+        .logo-bar img {
+            width: 70px;
+            margin-bottom: 12px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: none;
+        }
+        .navbar-menu {
+            display: flex;
+            background: #8daa7b;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 2px 2px 0 #22223b0d;
+        }
+        .navbar-menu a {
+            display: block;
+            padding: 16px 36px;
+            color: #111;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-right: 3px solid #22223b;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-menu a:last-child {
+            border-right: none;
+        }
+        .navbar-menu a:hover {
+            background: #a8e063;
+            color: #22223b;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px 32px 32px 32px;
+            width: 420px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin: 0 0 24px 0;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #388e3c;
+            text-align: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: #f3f4f6;
+            resize: vertical;
+        }
+        input[type="submit"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #388e3c 0%, #2e7031 100%);
+        }
+        .suggestion-block {
+            margin-top: 24px;
+            width: 100%;
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding: 16px;
+            color: #22223b;
+            white-space: pre-wrap;
+            font-size: 1rem;
+        }
+        h3 {
+            margin-bottom: 8px;
+            color: #388e3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-bar" style="display: flex; flex-direction: column; align-items: center; margin-top: 32px; margin-bottom: 24px;">
+        <img src="{{ url_for('static', filename='image/logo-removebg-preview.png') }}" alt="Logo" class="logo-img" style="width: 90px; height: auto; margin-bottom: 12px;">
+        <nav class="navbar">
+            <div class="navbar-menu">
+                <a href="{{ url_for('homepage') }}">Trang chủ</a>
+                <a href="{{ url_for('favorite') }}">Yêu thích</a>
+                <a href="{{ url_for('history') }}">Lịch sử</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </nav>
+    </div>
+    <div class="main-container" style="background: rgba(255,255,255,0.18); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(86,171,47,0.15); padding: 40px 32px 32px 32px; width: 700px; margin: 40px auto 0 auto; display: flex; flex-direction: column; align-items: center;">
+        <h2 style="color: #388e3c; text-align: center; margin-bottom: 24px;">Món ăn yêu thích</h2>
+        {% if favorites %}
+            <table style="width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px #b7e4c7;">
+                <tr style="background: #e9f5e1;">
+                    <th style="padding: 14px; border-bottom: 2px solid #b7e4c7; text-align: left;">Tên món</th>
+                    <th style="padding: 14px; border-bottom: 2px solid #b7e4c7; text-align: left;">Hướng dẫn</th>
+                </tr>
+                {% for item in favorites %}
+                <tr style="border-bottom: 1px solid #e0e0e0;">
+                    <td style="padding: 12px; font-weight: bold; color: #388e3c; min-width: 120px; max-width: 200px; border-right: 2px solid #b7e4c7;">{{ item.name }}</td>
+                    <td style="padding: 12px; white-space: pre-line; color: #222; max-width: 420px;">{{ item.instructions }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p style="color: #888;">Bạn chưa có món ăn yêu thích nào.</p>
+        {% endif %}
+        {% if request.args.get('message') %}
+            <div style="margin: 16px 0; color: #388e3c; font-weight: bold; text-align: center;">
+                {{ request.args.get('message') }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

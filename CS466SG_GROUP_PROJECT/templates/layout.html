@@ -1,0 +1,88 @@
+<!-- filepath: d:\Perl & python\Group_project\templates\base.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Hướng dẫn nấu ăn {% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: #f8faf5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 32px;
+            margin-bottom: 24px;
+        }
+        .logo-bar img {
+            width: 70px;
+            margin-bottom: 12px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: none;
+        }
+        .navbar-menu {
+            display: flex;
+            background: #8daa7b;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 2px 2px 0 #22223b0d;
+        }
+        .navbar-menu a {
+            display: block;
+            padding: 16px 36px;
+            color: #111;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-right: 3px solid #22223b;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-menu a:last-child {
+            border-right: none;
+        }
+        .navbar-menu a:hover {
+            background: #a8e063;
+            color: #22223b;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px 32px 32px 32px;
+            width: 420px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <image src="image/logo-removebg-preview.png" alt="Logo" style="display: none;">
+    <div class="logo-bar">
+        <img src="{{ url_for('static', filename='image\logo-removebg-preview.png') }}" alt="Logo">
+        <nav class="navbar">
+            <div class="navbar-menu">
+                <a href="{{ url_for('homepage') }}">Trang chủ</a>
+                <a href="{{ url_for('favorite') }}">Yêu thích</a>
+                <a href="{{ url_for('history') }}">Lịch sử</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </nav>
+    </div>
+    <div class="main-container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

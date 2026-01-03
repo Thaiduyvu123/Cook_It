@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hướng dẫn nấu ăn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: #f8faf5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 32px;
+            margin-bottom: 24px;
+        }
+        .logo-bar img {
+            width: 70px;
+            margin-bottom: 12px;
+        }
+        .logo-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 12px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: none;
+        }
+        .navbar-menu {
+            display: flex;
+            background: #8daa7b;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 2px 2px 0 #22223b0d;
+        }
+        .navbar-menu a {
+            display: block;
+            padding: 16px 36px;
+            color: #111;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-right: 3px solid #22223b;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-menu a:last-child {
+            border-right: none;
+        }
+        .navbar-menu a:hover {
+            background: #a8e063;
+            color: #22223b;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px 32px 32px 32px;
+            width: 420px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin: 0 0 24px 0;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #388e3c;
+            text-align: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: #f3f4f6;
+            resize: vertical;
+        }
+        input[type="submit"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #388e3c 0%, #2e7031 100%);
+        }
+        .suggestion-block {
+            margin-top: 24px;
+            width: 100%;
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding: 16px;
+            color: #22223b;
+            white-space: pre-wrap;
+            font-size: 1rem;
+        }
+        h3 {
+            margin-bottom: 8px;
+            color: #388e3c;
+        }
+        .favorite-button {
+            margin-top: 16px;
+            padding: 10px 24px;
+            background: #8daa7b;
+            color: #22223b;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-bar">
+        <img src="{{ url_for('static', filename='image/logo-removebg-preview.png') }}" alt="Logo" class="logo-img">
+        <nav class="navbar">
+            <div class="navbar-menu">
+                <a href="{{ url_for('homepage') }}">Trang chủ</a>
+                <a href="{{ url_for('favorite') }}">Yêu thích</a>
+                <a href="{{ url_for('history') }}">Lịch sử</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </nav>
+    </div>
+    <div class="main-container">
+        {% if message %}
+          <div class="alert alert-info">{{ message }}</div>
+        {% endif %}
+        {% block content %}
+            <h2>Nhập nguyên liệu bạn có</h2>
+            <form method="post">
+                <textarea name="ingredients" rows="5" cols="40" placeholder="Ví dụ: trứng, hành, cà chua..." required></textarea>
+                <input type="submit" value="Gợi ý món ăn">
+            </form>
+            {% if suggestion %}
+                <div class="suggestion-block">
+                    <h3>Gợi ý từ hệ thống:</h3>
+                    {{ suggestion }}
+                    {% if recipe_id %}
+                        <form action="{{ url_for('add_favorite') }}" method="post">
+                            <input type="hidden" name="recipe_id" value="{{ recipe_id }}">
+                            <button type="submit"
+                                style="margin-top:16px; padding:10px 24px; background:#8daa7b; color:#22223b; border:none; border-radius:8px; font-size:1rem; font-weight:bold; cursor:pointer; display:flex; justify-content:center; align-items:center;">
+                                ❤️ Yêu thích
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    </div>
+</body>
+</html>

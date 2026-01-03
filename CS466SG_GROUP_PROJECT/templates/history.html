@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hướng dẫn nấu ăn </title>
+    <style>
+        body {
+            background: #f8faf5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 32px;
+            margin-bottom: 24px;
+        }
+        .logo-bar img {
+            width: 70px;
+            margin-bottom: 12px;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background: none;
+        }
+        .navbar-menu {
+            display: flex;
+            background: #8daa7b;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 2px 2px 0 #22223b0d;
+        }
+        .navbar-menu a {
+            display: block;
+            padding: 16px 36px;
+            color: #111;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-right: 3px solid #22223b;
+            transition: background 0.2s, color 0.2s;
+        }
+        .navbar-menu a:last-child {
+            border-right: none;
+        }
+        .navbar-menu a:hover {
+            background: #a8e063;
+            color: #22223b;
+        }
+        .main-container {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px 32px 32px 32px;
+            width: 420px;
+            margin: 40px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin: 0 0 24px 0;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #388e3c;
+            text-align: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: #f3f4f6;
+            resize: vertical;
+        }
+        input[type="submit"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #388e3c 0%, #2e7031 100%);
+        }
+        .suggestion-block {
+            margin-top: 24px;
+            width: 100%;
+            background: #e8f5e9;
+            border-radius: 8px;
+            padding: 16px;
+            color: #22223b;
+            white-space: pre-wrap;
+            font-size: 1rem;
+        }
+        h3 {
+            margin-bottom: 8px;
+            color: #388e3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #388e3c;
+        }
+        tr:hover {
+            background-color: #f1f8e9;
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.25);
+            backdrop-filter: blur(2px);
+            transition: background 0.3s, backdrop-filter 0.3s;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.18), 0 2px 8px 0 rgba(56, 142, 60, 0.08);
+            padding: 0 0 28px 0;
+            width: 96%;
+            max-width: 540px;
+            position: relative;
+            animation: modalShow 0.25s cubic-bezier(.4,1.4,.6,1);
+            margin: 0;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1.5px solid #e0e0e0;
+        }
+        .modal-header {
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            border-radius: 22px 22px 0 0;
+            padding: 20px 36px 14px 36px;
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: #fff;
+            border: 2px solid #4caf50;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #388e3c;
+            cursor: pointer;
+            box-shadow: 0 2px 8px 0 rgba(56, 142, 60, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s, border 0.2s;
+        }
+        .modal-close:hover {
+            background: #e8f5e9;
+            color: #d32f2f;
+            border: 2px solid #d32f2f;
+        }
+        .modal-body {
+            padding: 24px 36px 0 36px;
+        }
+        .modal pre {
+            background: #f8faf5;
+            border-radius: 10px;
+            padding: 18px 16px;
+            font-size: 1.05rem;
+            color: #22223b;
+            max-height: 350px;
+            overflow-y: auto;
+            word-break: break-word;
+            white-space: pre-wrap;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+        }
+        .view-detail-btn {
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px 0 rgba(56, 142, 60, 0.08);
+        }
+        .view-detail-btn:hover {
+            background: linear-gradient(90deg, #388e3c 0%, #2e7031 100%);
+        }
+    </style>
+</head>
+<body>
+    <image src="image/logo-removebg-preview.png" alt="Logo" style="display: none;">
+    <div class="logo-bar">
+        
+        <nav class="navbar">
+            <div class="navbar-menu">
+                <a href="{{ url_for('homepage') }}">Trang chủ</a>
+                <a href="{{ url_for('favorite') }}">Yêu thích</a>
+                <a href="{{ url_for('history') }}">Lịch sử</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </nav>
+    </div>
+    <div class="main-container">
+        <h2>Lịch sử tìm kiếm</h2>
+        {% if history %}
+            <table>
+                <tr>
+                    <th style="text-align:left; padding:8px;">Nguyên liệu đã nhập</th>
+                    <th style="text-align:left; padding:8px;">Thời gian</th>
+                    <th style="text-align:left; padding:8px;">Hướng dẫn</th>
+                </tr>
+                {% for item in history %}
+                <tr>
+                    <td style="padding:8px;">{{ item.searched_ingredients }}</td>
+                    <td style="padding:8px;">{{ item.search_time }}</td>
+                    <td style="padding:8px;">
+                        {% if item.instructions %}
+                        <button class="view-detail-btn" onclick="showDetail('{{ item.id }}')">Xem chi tiết</button>
+                        <div id="modal-{{ item.id }}" class="modal">
+                            <div class="modal-content">
+                                <div class="modal-header">Hướng dẫn chi tiết</div>
+                                <button class="modal-close" onclick="closeDetail('{{ item.id }}')" title="Đóng">&times;</button>
+                                <div class="modal-body">
+                                    <pre>{{ item.instructions }}</pre>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        Không có hướng dẫn
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Bạn chưa có lịch sử tìm kiếm nào.</p>
+        {% endif %}
+    </div>
+</body>
+<script>
+function showDetail(id) {
+    document.getElementById('modal-' + id).style.display = 'flex'; /* Changed to flex */
+}
+function closeDetail(id) {
+    document.getElementById('modal-' + id).style.display = 'none';
+}
+// Đóng modal khi click ra ngoài
+window.onclick = function(event) {
+    document.querySelectorAll('.modal').forEach(function(modal) {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+}
+</script>
+</html>

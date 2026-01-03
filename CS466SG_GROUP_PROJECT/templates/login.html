@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <style>
+        body {
+            background: #f8faf5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .logo-img {
+            width: 250px;
+            height: 250px;
+            object-fit: contain;
+        }
+        .login-container {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(86, 171, 47, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 40px 32px 32px 32px;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 60px auto 0 auto;
+        }
+        .login-container .icon {
+            font-size: 48px;
+            color: #56ab2f;
+            margin-bottom: 10px;
+        }
+        .login-container h2 {
+            margin: 0 0 24px 0;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #388e3c;
+            text-align: center;
+        }
+        .login-container form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            background: #f3f4f6;
+            margin-bottom: 8px;
+        }
+        .login-container input[type="submit"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .login-container input[type="submit"]:hover {
+            background: linear-gradient(90deg, #388e3c 0%, #2e7031 100%);
+        }
+        .login-container .error {
+            color: #e11d48;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .login-container a {
+            color: #388e3c;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        .login-container a:hover {
+            color: #2e7031;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="{{ url_for('static', filename='image/logo-removebg-preview.png') }}" alt="Logo" class="logo-img">
+        <h2>Đăng nhập hệ thống</h2>
+        <form method="post">
+            <input type="text" name="username" placeholder="Tên đăng nhập" required>
+            <input type="password" name="password" placeholder="Mật khẩu" required>
+            <input type="submit" value="Đăng nhập">
+        </form>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <p style="margin-top: 12px; text-align:center;">
+            Bạn chưa có tài khoản? <a href="/register">Đăng ký</a>
+        </p>
+    </div>
+</body>
+</html>
